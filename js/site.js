@@ -1,4 +1,4 @@
-﻿/**
+/**
  * K COFFEE & TEA - CORE JAVASCRIPT ENGINE
  * Handles: CRUD Management, Cart & Order Logic, Live Search & Filtering,
  * Input Validation, LocalStorage Persistence, QR Payment, Receipt Generation, Audio Effects.
@@ -9,9 +9,9 @@
 // ==========================================================================
 
 const STORAGE_KEYS = {
-    ITEMS: 'K_COFFEE_ITEMS_V4',
-    CART: 'K_COFFEE_CART_V4',
-    ORDERS: 'K_COFFEE_ORDERS_V4',
+    ITEMS: 'K_COFFEE_ITEMS_V5',
+    CART: 'K_COFFEE_CART_V5',
+    ORDERS: 'K_COFFEE_ORDERS_V5',
     THEME: 'K_COFFEE_THEME_V3'
 };
 
@@ -19,12 +19,12 @@ const STORAGE_KEYS = {
 const DEFAULT_MENU_ITEMS = [
     {
         id: 1,
-        name: "CÃ  PhÃª Äen ÄÃ¡ K Coffee",
+        name: "Cà Phê Đen Đá K Coffee",
         category: "ca-phe",
-        categoryName: "CÃ  phÃª",
+        categoryName: "Cà phê",
         price: 25000,
         image: "images/caphedenda.jpg",
-        description: "100% háº¡t cÃ  phÃª Robusta rang má»™c pha phin truyá»n thá»‘ng, Ä‘áº¯ng Ä‘áº­m Ä‘Ã  Ä‘Ãºng cháº¥t cÃ  phÃª Viá»‡t.",
+        description: "100% hạt cà phê Robusta rang mộc pha phin truyền thống, đắng đậm đà đúng chất cà phê Việt.",
         tag: "hot",
         isAvailable: true,
         rating: 5.0,
@@ -32,12 +32,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 2,
-        name: "CÃ  PhÃª NÃ¢u ÄÃ¡ (Sá»¯a ÄÃ¡)",
+        name: "Cà Phê Nâu Đá (Sữa Đá)",
         category: "ca-phe",
-        categoryName: "CÃ  phÃª",
+        categoryName: "Cà phê",
         price: 28000,
         image: "images/caphenauda.jpg",
-        description: "Cá»‘t cÃ  phÃª phin Ä‘áº­m Ä‘áº·c káº¿t há»£p cÃ¹ng sá»¯a Ä‘áº·c bÃ©o ngá»t thÆ¡m ngon, khá»Ÿi Ä‘áº§u ngÃ y má»›i tá»‰nh tÃ¡o.",
+        description: "Cốt cà phê phin đậm đặc kết hợp cùng sữa đặc béo ngọt thơm ngon, khởi đầu ngày mới tỉnh táo.",
         tag: "bestseller",
         isAvailable: true,
         rating: 4.9,
@@ -45,12 +45,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 3,
-        name: "Milo Dáº§m TrÃ¢n ChÃ¢u ÄÆ°á»ng Äen",
+        name: "Milo Dầm Trân Châu Đường Đen",
         category: "da-xay",
-        categoryName: "ÄÃ¡ Xay & Milo",
+        categoryName: "Đá Xay & Milo",
         price: 35000,
         image: "images/milodamchantrauduongden.jpg",
-        description: "Bá»™t Milo nguyÃªn cháº¥t dáº§m cÃ¹ng sá»¯a Ä‘áº·c, Ä‘Ã¡ bÃ o mÃ¡t láº¡nh, topping trÃ¢n chÃ¢u Ä‘Æ°á»ng Ä‘en dáº»o dai bÃ¹i bÃ©o.",
+        description: "Bột Milo nguyên chất dầm cùng sữa đặc, đá bào mát lạnh, topping trân châu đường đen dẻo dai bùi béo.",
         tag: "hot",
         isAvailable: true,
         rating: 4.9,
@@ -58,12 +58,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 4,
-        name: "TrÃ  Sá»¯a TrÃ¢n ChÃ¢u ÄÆ°á»ng Äen",
+        name: "Trà Sữa Trân Châu Đường Đen",
         category: "tra",
-        categoryName: "TrÃ  & TrÃ  Sá»¯a",
+        categoryName: "Trà & Trà Sữa",
         price: 35000,
         image: "images/trasuachanchauduongden.jpg",
-        description: "TrÃ  sá»¯a truyá»n thá»‘ng bÃ©o ngáº­y quyá»‡n cÃ¹ng sá»‘t Ä‘Æ°á»ng nÃ¢u thÆ¡m lá»«ng vÃ  trÃ¢n chÃ¢u Ä‘Æ°á»ng Ä‘en dáº»o ngá»t.",
+        description: "Trà sữa truyền thống béo ngậy quyện cùng sốt đường nâu thơm lừng và trân châu đường đen dẻo ngọt.",
         tag: "bestseller",
         isAvailable: true,
         rating: 5.0,
@@ -71,12 +71,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 5,
-        name: "TrÃ  Sá»¯a TrÃ¢n ChÃ¢u HoÃ ng Kim",
+        name: "Trà Sữa Trân Châu Hoàng Kim",
         category: "tra",
-        categoryName: "TrÃ  & TrÃ  Sá»¯a",
+        categoryName: "Trà & Trà Sữa",
         price: 32000,
         image: "images/trasuachantrauhoangkim.jpg",
-        description: "TrÃ  sá»¯a vá»‹ Ä‘áº­m Ä‘Ã  thanh tao, káº¿t há»£p cÃ¹ng trÃ¢n chÃ¢u hoÃ ng kim mÃ u vÃ ng Ã³ng Ã¡nh dai giÃ²n sáº§n sáº­t.",
+        description: "Trà sữa vị đậm đà thanh tao, kết hợp cùng trân châu hoàng kim màu vàng óng ánh dai giòn sần sật.",
         tag: "hot",
         isAvailable: true,
         rating: 4.8,
@@ -84,12 +84,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 6,
-        name: "TrÃ  Sá»¯a TrÃ¢n ChÃ¢u Báº¡c HÃ ",
+        name: "Trà Sữa Trân Châu Bạc Hà",
         category: "tra",
-        categoryName: "TrÃ  & TrÃ  Sá»¯a",
+        categoryName: "Trà & Trà Sữa",
         price: 32000,
         image: "images/trasuachantraubacha.jpg",
-        description: "Sá»± tÆ°Æ¡i mÃ¡t sáº£ng khoÃ¡i cá»§a siro báº¡c hÃ  xanh ngá»c hÃ²a quyá»‡n trong tá»«ng ngá»¥m trÃ  sá»¯a thÆ¡m bÃ©o.",
+        description: "Sự tươi mát sảng khoái của siro bạc hà xanh ngọc hòa quyện trong từng ngụm trà sữa thơm béo.",
         tag: "new",
         isAvailable: true,
         rating: 4.7,
@@ -97,12 +97,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 7,
-        name: "TrÃ  XoÃ i TrÃ¢n ChÃ¢u HoÃ ng Kim",
+        name: "Trà Xoài Trân Châu Hoàng Kim",
         category: "tra",
-        categoryName: "TrÃ  & TrÃ  Sá»¯a",
+        categoryName: "Trà & Trà Sữa",
         price: 38000,
         image: "images/traxoaichantrauhoangkim.jpg",
-        description: "NÆ°á»›c cá»‘t trÃ  hoa lÃ i thanh nháº¹ káº¿t há»£p má»©t xoÃ i nhiá»‡t Ä‘á»›i chua ngá»t vÃ  trÃ¢n chÃ¢u hoÃ ng kim thÆ¡m ngon.",
+        description: "Nước cốt trà hoa lài thanh nhẹ kết hợp mứt xoài nhiệt đới chua ngọt và trân châu hoàng kim thơm ngon.",
         tag: "new",
         isAvailable: true,
         rating: 4.9,
@@ -110,12 +110,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 8,
-        name: "CÃ  PhÃª Muá»‘i K Coffee",
+        name: "Cà Phê Muối K Coffee",
         category: "ca-phe",
-        categoryName: "CÃ  phÃª",
+        categoryName: "Cà phê",
         price: 32000,
         image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
-        description: "Lá»›p kem muá»‘i bÃ©o máº·n sÃ¡nh má»‹n hÃ²a quyá»‡n hoÃ n háº£o cÃ¹ng cÃ  phÃª phin nguyÃªn cháº¥t K Coffee.",
+        description: "Lớp kem muối béo mặn sánh mịn hòa quyện hoàn hảo cùng cà phê phin nguyên chất K Coffee.",
         tag: "hot",
         isAvailable: true,
         rating: 4.9,
@@ -123,12 +123,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 9,
-        name: "Báº¡c Xá»‰u Sá»¯a Dá»«a Ba Táº§ng",
+        name: "Bạc Xỉu Sữa Dừa Ba Tầng",
         category: "ca-phe",
-        categoryName: "CÃ  phÃª",
+        categoryName: "Cà phê",
         price: 35000,
         image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80",
-        description: "Cá»‘t dá»«a Báº¿n Tre bÃ©o bÃ¹i, sá»¯a Ä‘áº·c ngá»t dá»‹u vÃ  lá»›p cÃ  phÃª Robusta rang má»™c thÆ¡m ná»“ng nÃ n.",
+        description: "Cốt dừa Bến Tre béo bùi, sữa đặc ngọt dịu và lớp cà phê Robusta rang mộc thơm nồng nàn.",
         tag: "",
         isAvailable: true,
         rating: 4.8,
@@ -136,12 +136,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 10,
-        name: "Chocolate Frappuccino ÄÃ¡ Xay",
+        name: "Chocolate Frappuccino Đá Xay",
         category: "da-xay",
-        categoryName: "ÄÃ¡ Xay & Milo",
+        categoryName: "Đá Xay & Milo",
         price: 45000,
         image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80",
-        description: "Sá»‘t sÃ´-cÃ´-la xay cÃ¹ng Ä‘Ã¡ tuyáº¿t mÃ¡t láº¡nh, phá»§ bÃ´ng kem tÆ°Æ¡i vÃ  chip socola vá»¥n giÃ²n rá»¥m.",
+        description: "Sốt sô-cô-la xay cùng đá tuyết mát lạnh, phủ bông kem tươi và chip socola vụn giòn rụm.",
         tag: "",
         isAvailable: true,
         rating: 4.8,
@@ -149,12 +149,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 11,
-        name: "BÃ¡nh Tiramisu Cacao Cá»• Äiá»ƒn",
+        name: "Bánh Tiramisu Cacao Cổ Điển",
         category: "banh",
-        categoryName: "BÃ¡nh Ngá»t",
+        categoryName: "Bánh Ngọt",
         price: 35000,
         image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80",
-        description: "Tá»«ng lá»›p bÃ¡nh Savoiardi tháº¥m Ä‘Æ°á»£m hÆ°Æ¡ng cÃ  phÃª K Coffee vÃ  kem Mascarpone bá»“ng bá»nh phá»§ bá»™t cacao.",
+        description: "Từng lớp bánh Savoiardi thấm đượm hương cà phê K Coffee và kem Mascarpone bồng bềnh phủ bột cacao.",
         tag: "bestseller",
         isAvailable: true,
         rating: 5.0,
@@ -162,12 +162,12 @@ const DEFAULT_MENU_ITEMS = [
     },
     {
         id: 12,
-        name: "BÃ¡nh Croissant BÆ¡ PhÃ¡p NÆ°á»›ng GiÃ²n",
+        name: "Bánh Croissant Bơ Pháp Nướng Giòn",
         category: "banh",
-        categoryName: "BÃ¡nh Ngá»t",
+        categoryName: "Bánh Ngọt",
         price: 30000,
         image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80",
-        description: "BÃ¡nh sá»«ng bÃ² ngÃ n lá»›p thÆ¡m lá»«ng bÆ¡ PhÃ¡p cao cáº¥p, vá» ngoÃ i vÃ ng Æ°Æ¡m giÃ²n rá»¥m thÆ¡m ngon.",
+        description: "Bánh sừng bò ngàn lớp thơm lừng bơ Pháp cao cấp, vỏ ngoài vàng ươm giòn rụm thơm ngon.",
         tag: "",
         isAvailable: true,
         rating: 4.7,
@@ -191,12 +191,16 @@ function getItemsFromStorage() {
     try {
         const data = localStorage.getItem(STORAGE_KEYS.ITEMS);
         if (data) {
-            return JSON.parse(data);
+            const parsed = JSON.parse(data);
+            const isCorrupted = parsed.some(it => /[ÃÄá»]/.test(it.name || '') || /[ÃÄá»]/.test(it.description || ''));
+            if (!isCorrupted && parsed.length > 0) {
+                return parsed;
+            }
         }
     } catch (e) {
-        console.error("Lá»—i Ä‘á»c Storage mÃ³n nÆ°á»›c:", e);
+        console.error("Lỗi đọc Storage món nước:", e);
     }
-    // Seed default if empty
+    // Seed default if empty or corrupted
     localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(DEFAULT_MENU_ITEMS));
     return DEFAULT_MENU_ITEMS;
 }
@@ -237,7 +241,7 @@ function saveOrdersToStorage(orders) {
 // ==========================================================================
 
 function formatCurrency(amount) {
-    return new Intl.NumberFormat('vi-VN').format(amount) + 'Ä‘';
+    return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
 }
 
 function removeVietnameseTones(str) {
@@ -245,7 +249,7 @@ function removeVietnameseTones(str) {
     return str
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
-        .replace(/Ä‘/g, 'd').replace(/Ä/g, 'D')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
         .toLowerCase()
         .trim();
 }
@@ -295,7 +299,7 @@ function renderMenu() {
 
     // Update result count text
     if (resultCountEl) {
-        resultCountEl.textContent = `Hiá»ƒn thá»‹ ${items.length} mÃ³n K Coffee`;
+        resultCountEl.textContent = `Hiển thị ${items.length} món K Coffee`;
     }
 
     // Empty state
@@ -306,10 +310,10 @@ function renderMenu() {
                     <div class="empty-state-icon">
                         <i class="fa-solid fa-mug-hot"></i>
                     </div>
-                    <h4 class="fw-bold mb-2">KhÃ´ng tÃ¬m tháº¥y mÃ³n phÃ¹ há»£p</h4>
-                    <p class="text-muted mb-4">HÃ£y thá»­ tÃ¬m vá»›i tá»« khÃ³a khÃ¡c hoáº·c xÃ³a bá»™ lá»c Ä‘á»ƒ xem toÃ n bá»™ thá»±c Ä‘Æ¡n K Coffee nhÃ©!</p>
+                    <h4 class="fw-bold mb-2">Không tìm thấy món phù hợp</h4>
+                    <p class="text-muted mb-4">Hãy thử tìm với từ khóa khác hoặc xóa bộ lọc để xem toàn bộ thực đơn K Coffee nhé!</p>
                     <button class="btn btn-gold" onclick="resetAllFilters()">
-                        <i class="fa-solid fa-rotate-left me-1"></i> Xem láº¡i táº¥t cáº£ mÃ³n K Coffee
+                        <i class="fa-solid fa-rotate-left me-1"></i> Xem lại tất cả món K Coffee
                     </button>
                 </div>
             </div>
@@ -317,27 +321,27 @@ function renderMenu() {
         return;
     }
 
-    // Render Cards: Clicking anywhere or "Äáº·t Ngay" opens Customize Modal
+    // Render Cards: Clicking anywhere or "Đặt Ngay" opens Customize Modal
     container.innerHTML = items.map(item => {
         let tagBadge = '';
         if (item.tag === 'hot') {
-            tagBadge = `<span class="badge-tag badge-tag-hot"><i class="fa-solid fa-fire me-1"></i>BÃ¡n Cháº¡y</span>`;
+            tagBadge = `<span class="badge-tag badge-tag-hot"><i class="fa-solid fa-fire me-1"></i>Bán Chạy</span>`;
         } else if (item.tag === 'new') {
-            tagBadge = `<span class="badge-tag badge-tag-new"><i class="fa-solid fa-sparkles me-1"></i>Má»›i Ra Máº¯t</span>`;
+            tagBadge = `<span class="badge-tag badge-tag-new"><i class="fa-solid fa-sparkles me-1"></i>Mới Ra Mắt</span>`;
         } else if (item.tag === 'bestseller') {
-            tagBadge = `<span class="badge-tag badge-tag-hot"><i class="fa-solid fa-crown me-1"></i>Äáº·c Sáº£n K Coffee</span>`;
+            tagBadge = `<span class="badge-tag badge-tag-hot"><i class="fa-solid fa-crown me-1"></i>Đặc Sản K Coffee</span>`;
         }
 
         const outOfStockOverlay = !item.isAvailable 
-            ? `<div class="out-of-stock-overlay"><i class="fa-solid fa-ban me-2"></i>Táº¡m Háº¿t HÃ ng</div>` 
+            ? `<div class="out-of-stock-overlay"><i class="fa-solid fa-ban me-2"></i>Tạm Hết Hàng</div>` 
             : '';
 
         const actionButtonsHtml = item.isAvailable 
-            ? `<button class="btn btn-sm btn-gold rounded-pill px-3 fw-bold" onclick="openCustomizeModal(${item.id})" title="TÃ¹y chá»‰nh chi tiáº¿t & Äáº·t mÃ³n">
-                 <i class="fa-solid fa-bolt me-1"></i>Äáº·t Ngay
+            ? `<button class="btn btn-sm btn-gold rounded-pill px-3 fw-bold" onclick="openCustomizeModal(${item.id})" title="Tùy chỉnh chi tiết & Đặt món">
+                 <i class="fa-solid fa-bolt me-1"></i>Đặt Ngay
                </button>`
-            : `<button class="btn btn-sm btn-secondary disabled rounded-pill px-3" disabled title="Táº¡m háº¿t mÃ³n">
-                 <i class="fa-solid fa-lock me-1"></i>Táº¡m Háº¿t
+            : `<button class="btn btn-sm btn-secondary disabled rounded-pill px-3" disabled title="Tạm hết món">
+                 <i class="fa-solid fa-lock me-1"></i>Tạm Hết
                </button>`;
 
         return `
@@ -345,9 +349,9 @@ function renderMenu() {
                 <div class="product-card">
                     ${outOfStockOverlay}
                     <div class="product-card-img-wrapper" onclick="openCustomizeModal(${item.id})" style="cursor: pointer;">
-                        <img src="${item.image}" alt="${escapeHtml(item.name)}" class="product-card-img" loading="lazy" onerror="this.src='images/caphedenda.jpg'">
+                        <img src="${item.image}" alt="${escapeHtml(item.name)}" class="product-card-img" loading="lazy" onerror="this.src='/images/caphedenda.jpg'">
                         <div class="product-badge-group">
-                            <span class="badge-tag badge-tag-category">${escapeHtml(item.categoryName || 'Äá»“ uá»‘ng')}</span>
+                            <span class="badge-tag badge-tag-category">${escapeHtml(item.categoryName || 'Đồ uống')}</span>
                             ${tagBadge}
                         </div>
                     </div>
@@ -357,7 +361,7 @@ function renderMenu() {
                                 <i class="fa-solid fa-star"></i>
                                 <span class="fw-bold ms-1 text-dark">${item.rating || 4.9}</span>
                             </div>
-                            <span class="small text-muted"><i class="fa-solid fa-fire-burner me-1 text-secondary"></i>ÄÃ£ bÃ¡n ${item.soldCount || 100}+</span>
+                            <span class="small text-muted"><i class="fa-solid fa-fire-burner me-1 text-secondary"></i>Đã bán ${item.soldCount || 100}+</span>
                         </div>
                         <h3 class="product-title" onclick="openCustomizeModal(${item.id})">${escapeHtml(item.name)}</h3>
                         <p class="product-desc">${escapeHtml(item.description)}</p>
@@ -375,7 +379,7 @@ function renderMenu() {
 }
 
 // ==========================================================================
-// 4. MODAL TÃ™Y CHá»ˆNH CHI TIáº¾T (SIZE, ÄÃ, ÄÆ¯á»œNG, TOPPING) & Äáº¶T HÃ€NG
+// 4. MODAL TÙY CHỈNH CHI TIẾT (SIZE, ĐÁ, ĐƯỜNG, TOPPING) & ĐẶT HÀNG
 // ==========================================================================
 
 function openCustomizeModal(itemId) {
@@ -384,7 +388,7 @@ function openCustomizeModal(itemId) {
     if (!item) return;
 
     if (!item.isAvailable) {
-        showToast('MÃ³n nÃ y hiá»‡n Ä‘ang táº¡m háº¿t hÃ ng!', 'warning', 'fa-ban');
+        showToast('Món này hiện đang tạm hết hàng!', 'warning', 'fa-ban');
         return;
     }
 
@@ -392,7 +396,7 @@ function openCustomizeModal(itemId) {
 
     const imgEl = document.getElementById('modalItemImage');
     imgEl.src = item.image;
-    imgEl.onerror = () => { imgEl.src = 'images/caphedenda.jpg'; };
+    imgEl.onerror = () => { imgEl.src = '/images/caphedenda.jpg'; };
 
     document.getElementById('modalItemName').textContent = item.name;
     document.getElementById('modalItemCategory').textContent = item.categoryName;
@@ -513,12 +517,12 @@ function confirmAddToCart(orderImmediately = false) {
     if (modalInstance) modalInstance.hide();
 
     if (orderImmediately) {
-        showToast(`Äang má»Ÿ mÃ n hÃ¬nh xÃ¡c nháº­n thanh toÃ¡n...`, 'success', 'fa-bolt');
+        showToast(`Đang mở màn hình xác nhận thanh toán...`, 'success', 'fa-bolt');
         setTimeout(() => {
             openCheckoutModal();
         }, 250);
     } else {
-        showToast(`ÄÃ£ thÃªm "${activeCustomizingItem.name}" vÃ o giá» K Coffee!`, 'success', 'fa-cart-plus');
+        showToast(`Đã thêm "${activeCustomizingItem.name}" vào giỏ K Coffee!`, 'success', 'fa-cart-plus');
     }
 }
 
@@ -553,7 +557,7 @@ function updateCartBadges() {
     if (floatingBar) {
         if (totalCount > 0) {
             floatingBar.style.display = 'flex';
-            if (floatCount) floatCount.textContent = `${totalCount} mÃ³n`;
+            if (floatCount) floatCount.textContent = `${totalCount} món`;
             if (floatTotal) floatTotal.textContent = formatCurrency(subtotal);
         } else {
             floatingBar.style.display = 'none';
@@ -572,10 +576,10 @@ function renderCartDrawer() {
         container.innerHTML = `
             <div class="empty-state py-5 text-center">
                 <i class="fa-solid fa-basket-shopping empty-state-icon"></i>
-                <h5 class="fw-bold mt-2">Giá» hÃ ng K Coffee Ä‘ang trá»‘ng</h5>
-                <p class="text-muted small">KhÃ¡m phÃ¡ ngay thá»±c Ä‘Æ¡n ngáº­p trÃ n mÃ³n thÆ¡m ngon nhÃ©!</p>
+                <h5 class="fw-bold mt-2">Giỏ hàng K Coffee đang trống</h5>
+                <p class="text-muted small">Khám phá ngay thực đơn ngập tràn món thơm ngon nhé!</p>
                 <button class="btn btn-outline-coffee btn-sm mt-2" data-bs-dismiss="offcanvas">
-                    <i class="fa-solid fa-arrow-left me-1"></i> Chá»n mÃ³n K Coffee ngay
+                    <i class="fa-solid fa-arrow-left me-1"></i> Chọn món K Coffee ngay
                 </button>
             </div>
         `;
@@ -597,16 +601,16 @@ function renderCartDrawer() {
 
         return `
             <div class="cart-drawer-item">
-                <img src="${item.image}" alt="${escapeHtml(item.name)}" class="cart-item-thumb" onerror="this.src='images/caphedenda.jpg'">
+                <img src="${item.image}" alt="${escapeHtml(item.name)}" class="cart-item-thumb" onerror="this.src='/images/caphedenda.jpg'">
                 <div class="flex-grow-1">
                     <div class="d-flex justify-content-between align-items-start">
                         <div class="fw-bold">${escapeHtml(item.name)}</div>
-                        <button class="btn btn-link text-danger p-0 ms-2" onclick="removeCartItem('${item.cartId}')" title="XÃ³a mÃ³n">
+                        <button class="btn btn-link text-danger p-0 ms-2" onclick="removeCartItem('${item.cartId}')" title="Xóa món">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </div>
                     <div class="small text-muted">
-                        Size ${item.size} â€¢ ${item.sugar} Ä‘Æ°á»ng â€¢ ${item.ice} Ä‘Ã¡
+                        Size ${item.size} • ${item.sugar} đường • ${item.ice} đá
                     </div>
                     ${toppingsText}
                     <div class="d-flex justify-content-between align-items-center mt-2">
@@ -639,8 +643,8 @@ function renderCartDrawer() {
     const finalTotal = subtotal - discount + shippingFee;
 
     document.getElementById('cartDrawerSubtotal').textContent = formatCurrency(subtotal);
-    document.getElementById('cartDrawerDiscount').textContent = discount > 0 ? '-' + formatCurrency(discount) : '0Ä‘';
-    document.getElementById('cartDrawerShipping').textContent = shippingFee === 0 ? 'Miá»…n phÃ­' : formatCurrency(shippingFee);
+    document.getElementById('cartDrawerDiscount').textContent = discount > 0 ? '-' + formatCurrency(discount) : '0đ';
+    document.getElementById('cartDrawerShipping').textContent = shippingFee === 0 ? 'Miễn phí' : formatCurrency(shippingFee);
     document.getElementById('cartDrawerTotal').textContent = formatCurrency(finalTotal);
 }
 
@@ -663,7 +667,7 @@ function removeCartItem(cartId) {
     cart = cart.filter(c => c.cartId !== cartId);
     saveCartToStorage(cart);
     renderCartDrawer();
-    showToast('ÄÃ£ xÃ³a mÃ³n khá»i giá» hÃ ng K Coffee', 'info', 'fa-trash');
+    showToast('Đã xóa món khỏi giỏ hàng K Coffee', 'info', 'fa-trash');
 }
 
 function applyVoucherCode() {
@@ -671,21 +675,21 @@ function applyVoucherCode() {
     const code = input.value.trim().toUpperCase();
 
     if (!code) {
-        showToast('Vui lÃ²ng nháº­p mÃ£ Æ°u Ä‘Ã£i', 'warning', 'fa-circle-exclamation');
+        showToast('Vui lòng nhập mã ưu đãi', 'warning', 'fa-circle-exclamation');
         return;
     }
 
     if (code === 'COFFEE10') {
-        appliedVoucher = { code: 'COFFEE10', type: 'percent', value: 10, label: 'Giáº£m 10% tá»•ng Ä‘Æ¡n' };
-        showToast('Ãp dá»¥ng mÃ£ COFFEE10 giáº£m 10% thÃ nh cÃ´ng!', 'success', 'fa-tags');
+        appliedVoucher = { code: 'COFFEE10', type: 'percent', value: 10, label: 'Giảm 10% tổng đơn' };
+        showToast('Áp dụng mã COFFEE10 giảm 10% thành công!', 'success', 'fa-tags');
     } else if (code === 'BANME') {
-        appliedVoucher = { code: 'BANME', type: 'fixed', value: 20000, label: 'Giáº£m 20.000Ä‘' };
-        showToast('Ãp dá»¥ng mÃ£ BANME giáº£m 20.000Ä‘ thÃ nh cÃ´ng!', 'success', 'fa-tags');
+        appliedVoucher = { code: 'BANME', type: 'fixed', value: 20000, label: 'Giảm 20.000đ' };
+        showToast('Áp dụng mã BANME giảm 20.000đ thành công!', 'success', 'fa-tags');
     } else if (code === 'FREESHIP') {
-        appliedVoucher = { code: 'FREESHIP', type: 'fixed', value: 0, label: 'Miá»…n phÃ­ váº­n chuyá»ƒn' };
-        showToast('Ãp dá»¥ng mÃ£ FREESHIP miá»…n phÃ­ giao hÃ ng!', 'success', 'fa-truck-fast');
+        appliedVoucher = { code: 'FREESHIP', type: 'fixed', value: 0, label: 'Miễn phí vận chuyển' };
+        showToast('Áp dụng mã FREESHIP miễn phí giao hàng!', 'success', 'fa-truck-fast');
     } else {
-        showToast('MÃ£ giáº£m giÃ¡ khÃ´ng há»£p lá»‡ hoáº·c Ä‘Ã£ háº¿t háº¡n!', 'danger', 'fa-triangle-exclamation');
+        showToast('Mã giảm giá không hợp lệ hoặc đã hết hạn!', 'danger', 'fa-triangle-exclamation');
         return;
     }
 
@@ -693,7 +697,7 @@ function applyVoucherCode() {
 }
 
 // ==========================================================================
-// 6. THá»¦ Tá»¤C Äáº¶T HÃ€NG & MÃƒ QR THANH TOÃN
+// 6. THỦ TỤC ĐẶT HÀNG & MÃ QR THANH TOÁN
 // ==========================================================================
 
 function togglePaymentQR(show) {
@@ -706,7 +710,7 @@ function togglePaymentQR(show) {
 function openCheckoutModal() {
     const cart = getCartFromStorage();
     if (cart.length === 0) {
-        showToast('Giá» hÃ ng Ä‘ang trá»‘ng, vui lÃ²ng chá»n mÃ³n trÆ°á»›c!', 'warning', 'fa-bag-shopping');
+        showToast('Giỏ hàng đang trống, vui lòng chọn món trước!', 'warning', 'fa-bag-shopping');
         return;
     }
 
@@ -729,7 +733,7 @@ function openCheckoutModal() {
     const total = subtotal - discount + shippingFee;
 
     document.getElementById('checkoutSummaryTotal').textContent = formatCurrency(total);
-    document.getElementById('checkoutItemCountText').textContent = `${cart.reduce((s, i) => s + i.qty, 0)} mÃ³n Ä‘á»“ uá»‘ng`;
+    document.getElementById('checkoutItemCountText').textContent = `${cart.reduce((s, i) => s + i.qty, 0)} món đồ uống`;
 
     // Update QR Amount
     const qrAmount = document.getElementById('qrModalAmount');
@@ -740,7 +744,7 @@ function openCheckoutModal() {
     togglePaymentQR(qrRadio && qrRadio.checked);
 
     const checkoutModalEl = document.getElementById('checkoutOrderModal');
-    // Reset form khi má»Ÿ láº¡i
+    // Reset form khi mở lại
     const form = checkoutModalEl.querySelector('form');
     if (form) form.reset();
     togglePaymentQR(false);
@@ -760,20 +764,20 @@ function submitCustomerOrder(event) {
 
     // Validation
     if (!name || name.length < 2) {
-        showToast('Vui lÃ²ng nháº­p há» tÃªn há»£p lá»‡ (tá»‘i thiá»ƒu 2 kÃ½ tá»±)!', 'warning', 'fa-circle-exclamation');
+        showToast('Vui lòng nhập họ tên hợp lệ (tối thiểu 2 ký tự)!', 'warning', 'fa-circle-exclamation');
         document.getElementById('orderCustomerName').focus();
         return;
     }
 
     const cleanPhone = phone.replace(/[\s\-\.]/g, '');
     if (cleanPhone.length < 9 || cleanPhone.length > 12) {
-        showToast('Sá»‘ Ä‘iá»‡n thoáº¡i khÃ´ng há»£p lá»‡ (tá»« 9 Ä‘áº¿n 11 sá»‘)!', 'warning', 'fa-phone-slash');
+        showToast('Số điện thoại không hợp lệ (từ 9 đến 11 số)!', 'warning', 'fa-phone-slash');
         document.getElementById('orderCustomerPhone').focus();
         return;
     }
 
     if (orderType === 'delivery' && (!address || address.length < 4)) {
-        showToast('Vui lÃ²ng nháº­p Ä‘á»‹a chá»‰ giao hÃ ng cá»¥ thá»ƒ!', 'warning', 'fa-location-dot');
+        showToast('Vui lòng nhập địa chỉ giao hàng cụ thể!', 'warning', 'fa-location-dot');
         document.getElementById('orderCustomerAddress').focus();
         return;
     }
@@ -800,7 +804,7 @@ function submitCustomerOrder(event) {
             name: name,
             phone: phone,
             type: orderType,
-            address: address || 'Táº¡i quÃ¡n (BÃ n)',
+            address: address || 'Tại quán (Bàn)',
             note: note
         },
         paymentMethod: paymentMethod,
@@ -809,7 +813,7 @@ function submitCustomerOrder(event) {
         discount: discount,
         shippingFee: shippingFee,
         total: total,
-        status: 'Chá» pha cháº¿'
+        status: 'Chờ pha chế'
     };
 
     // Save to storage
@@ -838,7 +842,7 @@ function submitCustomerOrder(event) {
 
     // Trigger Success Audio & Toast
     playDingSound();
-    showToast(`Äáº·t mÃ³n thÃ nh cÃ´ng táº¡i K Coffee! MÃ£ Ä‘Æ¡n: ${orderId}`, 'success', 'fa-circle-check');
+    showToast(`Đặt món thành công tại K Coffee! Mã đơn: ${orderId}`, 'success', 'fa-circle-check');
 
     // Show thermal receipt
     displayPrintableReceipt(newOrder);
@@ -865,8 +869,8 @@ function displayPrintableReceipt(order) {
 
     const qrReceiptSection = order.paymentMethod === 'qr' ? `
         <div class="text-center my-2 p-2 border border-dashed rounded bg-light">
-            <div class="fw-bold small text-primary mb-1"><i class="fa-solid fa-qrcode me-1"></i>ÄÃ£ thanh toÃ¡n qua MÃ£ QR NgÃ¢n HÃ ng</div>
-            <img src="images/qr_code.webp" alt="QR Code" style="max-width: 110px; height: auto;" onerror="this.src='images/qr_code.jpg'">
+            <div class="fw-bold small text-primary mb-1"><i class="fa-solid fa-qrcode me-1"></i>Đã thanh toán qua Mã QR Ngân Hàng</div>
+            <img src="images/qr_code.webp" alt="QR Code" style="max-width: 110px; height: auto;" onerror="this.src='/images/qr_code.jpg'">
         </div>
     ` : '';
 
@@ -874,24 +878,24 @@ function displayPrintableReceipt(order) {
         <div class="thermal-receipt">
             <div class="receipt-header">
                 <div class="receipt-title">K COFFEE & TEA</div>
-                <div>128 ÄÆ°á»ng Hoa Há»“ng, PhÃº Nhuáº­n, TP.HCM</div>
-                <div>Hotline: 1900 8888 â€¢ kcoffee.vn</div>
-                <div class="mt-2 fw-bold">--- HÃ“A ÄÆ N BÃN HÃ€NG ---</div>
+                <div>128 Đường Hoa Hồng, Phú Nhuận, TP.HCM</div>
+                <div>Hotline: 1900 8888 • kcoffee.vn</div>
+                <div class="mt-2 fw-bold">--- HÓA ĐƠN BÁN HÀNG ---</div>
             </div>
             <div class="small mb-2">
-                <div><strong>MÃ£ Ä‘Æ¡n hÃ ng:</strong> ${order.orderId}</div>
-                <div><strong>Thá»i gian:</strong> ${order.date}</div>
-                <div><strong>KhÃ¡ch hÃ ng:</strong> ${escapeHtml(order.customer.name)} (${order.customer.phone})</div>
-                <div><strong>HÃ¬nh thá»©c:</strong> ${order.customer.type === 'dine-in' ? 'Uá»‘ng táº¡i quÃ¡n' : 'Giao hÃ ng táº­n nÆ¡i'}</div>
-                <div><strong>Äá»‹a chá»‰/BÃ n:</strong> ${escapeHtml(order.customer.address)}</div>
-                <div><strong>Thanh toÃ¡n:</strong> ${order.paymentMethod === 'cash' ? 'Tiá»n máº·t khi nháº­n' : 'Chuyá»ƒn khoáº£n MÃ£ QR'}</div>
+                <div><strong>Mã đơn hàng:</strong> ${order.orderId}</div>
+                <div><strong>Thời gian:</strong> ${order.date}</div>
+                <div><strong>Khách hàng:</strong> ${escapeHtml(order.customer.name)} (${order.customer.phone})</div>
+                <div><strong>Hình thức:</strong> ${order.customer.type === 'dine-in' ? 'Uống tại quán' : 'Giao hàng tận nơi'}</div>
+                <div><strong>Địa chỉ/Bàn:</strong> ${escapeHtml(order.customer.address)}</div>
+                <div><strong>Thanh toán:</strong> ${order.paymentMethod === 'cash' ? 'Tiền mặt khi nhận' : 'Chuyển khoản Mã QR'}</div>
             </div>
             <table>
                 <thead>
                     <tr style="border-bottom: 1px dashed #333;">
-                        <th style="text-align: left;">MÃ³n</th>
+                        <th style="text-align: left;">Món</th>
                         <th style="text-align: center;">SL</th>
-                        <th style="text-align: right;">T.Tiá»n</th>
+                        <th style="text-align: right;">T.Tiền</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -900,26 +904,26 @@ function displayPrintableReceipt(order) {
             </table>
             <div class="receipt-total">
                 <div class="d-flex justify-content-between">
-                    <span>Táº¡m tÃ­nh:</span>
+                    <span>Tạm tính:</span>
                     <span>${formatCurrency(order.subtotal)}</span>
                 </div>
                 ${order.discount > 0 ? `
                 <div class="d-flex justify-content-between text-danger">
-                    <span>Giáº£m giÃ¡:</span>
+                    <span>Giảm giá:</span>
                     <span>-${formatCurrency(order.discount)}</span>
                 </div>` : ''}
                 <div class="d-flex justify-content-between">
-                    <span>PhÃ­ giao hÃ ng:</span>
-                    <span>${order.shippingFee === 0 ? '0Ä‘' : formatCurrency(order.shippingFee)}</span>
+                    <span>Phí giao hàng:</span>
+                    <span>${order.shippingFee === 0 ? '0đ' : formatCurrency(order.shippingFee)}</span>
                 </div>
                 <div class="d-flex justify-content-between fs-5 mt-1 pt-1" style="border-top: 1px solid #333;">
-                    <span>Tá»”NG Cá»˜NG:</span>
+                    <span>TỔNG CỘNG:</span>
                     <span>${formatCurrency(order.total)}</span>
                 </div>
             </div>
             ${qrReceiptSection}
             <div class="text-center small mt-3">
-                <p class="mb-1">Cáº£m Æ¡n quÃ½ khÃ¡ch Ä‘Ã£ tin tÆ°á»Ÿng & lá»±a chá»n K Coffee!</p>
+                <p class="mb-1">Cảm ơn quý khách đã tin tưởng & lựa chọn K Coffee!</p>
                 <p class="mb-0 text-muted">Wifi: KCoffeePass2026</p>
             </div>
         </div>
@@ -934,7 +938,7 @@ function printCurrentReceipt() {
 }
 
 // ==========================================================================
-// 7. QUáº¢N LÃ CRUD MÃ“N NÆ¯á»šC (ADMIN MANAGEMENT)
+// 7. QUẢN LÝ CRUD MÓN NƯỚC (ADMIN MANAGEMENT)
 // ==========================================================================
 
 function renderAdminView() {
@@ -972,20 +976,20 @@ function renderAdminItemsTable() {
     const items = getItemsFromStorage();
 
     if (items.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">ChÆ°a cÃ³ mÃ³n nÃ o trong thá»±c Ä‘Æ¡n K Coffee. HÃ£y báº¥m "+ ThÃªm mÃ³n má»›i"!</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có món nào trong thực đơn K Coffee. Hãy bấm "+ Thêm món mới"!</td></tr>`;
         return;
     }
 
     tableBody.innerHTML = items.map((item, index) => {
         const statusBadge = item.isAvailable 
-            ? `<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="fa-solid fa-circle-check me-1"></i>Äang bÃ¡n</span>`
-            : `<span class="badge bg-danger-subtle text-danger border border-danger-subtle"><i class="fa-solid fa-circle-xmark me-1"></i>Háº¿t hÃ ng</span>`;
+            ? `<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="fa-solid fa-circle-check me-1"></i>Đang bán</span>`
+            : `<span class="badge bg-danger-subtle text-danger border border-danger-subtle"><i class="fa-solid fa-circle-xmark me-1"></i>Hết hàng</span>`;
 
         return `
             <tr>
                 <td class="fw-bold">${index + 1}</td>
                 <td>
-                    <img src="${item.image}" alt="${escapeHtml(item.name)}" class="admin-item-thumb" onerror="this.src='images/caphedenda.jpg'">
+                    <img src="${item.image}" alt="${escapeHtml(item.name)}" class="admin-item-thumb" onerror="this.src='/images/caphedenda.jpg'">
                 </td>
                 <td>
                     <div class="fw-bold">${escapeHtml(item.name)}</div>
@@ -998,10 +1002,10 @@ function renderAdminItemsTable() {
                 <td>${statusBadge}</td>
                 <td class="text-end">
                     <div class="btn-group btn-group-sm">
-                        <button class="btn btn-outline-primary" onclick="openEditItemModal(${item.id})" title="Chá»‰nh sá»­a thÃ´ng tin">
+                        <button class="btn btn-outline-primary" onclick="openEditItemModal(${item.id})" title="Chỉnh sửa thông tin">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
-                        <button class="btn btn-outline-danger" onclick="confirmDeleteItem(${item.id})" title="XÃ³a mÃ³n">
+                        <button class="btn btn-outline-danger" onclick="confirmDeleteItem(${item.id})" title="Xóa món">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -1018,15 +1022,15 @@ function renderAdminOrdersTable() {
     const orders = getOrdersFromStorage();
 
     if (orders.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">ChÆ°a cÃ³ Ä‘Æ¡n hÃ ng nÃ o Ä‘Æ°á»£c ghi nháº­n táº¡i K Coffee.</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có đơn hàng nào được ghi nhận tại K Coffee.</td></tr>`;
         return;
     }
 
     tableBody.innerHTML = orders.map(ord => {
         let statusClass = 'bg-warning-subtle text-warning-emphasis';
-        if (ord.status === 'Äang pha cháº¿') statusClass = 'bg-info-subtle text-info-emphasis';
-        if (ord.status === 'ÄÃ£ hoÃ n thÃ nh') statusClass = 'bg-success-subtle text-success-emphasis';
-        if (ord.status === 'ÄÃ£ há»§y') statusClass = 'bg-danger-subtle text-danger-emphasis';
+        if (ord.status === 'Đang pha chế') statusClass = 'bg-info-subtle text-info-emphasis';
+        if (ord.status === 'Đã hoàn thành') statusClass = 'bg-success-subtle text-success-emphasis';
+        if (ord.status === 'Đã hủy') statusClass = 'bg-danger-subtle text-danger-emphasis';
 
         const summaryItems = ord.items.map(i => `${i.name} (x${i.qty})`).join(', ');
 
@@ -1036,20 +1040,20 @@ function renderAdminOrdersTable() {
                 <td class="small text-muted">${ord.date}</td>
                 <td>
                     <div class="fw-bold">${escapeHtml(ord.customer.name)}</div>
-                    <div class="small text-muted">${ord.customer.phone} - ${ord.customer.type === 'dine-in' ? 'Táº¡i bÃ n' : 'Giao táº­n nÆ¡i'}</div>
+                    <div class="small text-muted">${ord.customer.phone} - ${ord.customer.type === 'dine-in' ? 'Tại bàn' : 'Giao tận nơi'}</div>
                 </td>
                 <td class="small" style="max-width: 250px;">${escapeHtml(summaryItems)}</td>
                 <td class="fw-bold text-coffee-accent">${formatCurrency(ord.total)}</td>
                 <td>
                     <select class="form-select form-select-sm ${statusClass} fw-bold" onchange="updateOrderStatus('${ord.orderId}', this.value)">
-                        <option value="Chá» pha cháº¿" ${ord.status === 'Chá» pha cháº¿' ? 'selected' : ''}>Chá» pha cháº¿</option>
-                        <option value="Äang pha cháº¿" ${ord.status === 'Äang pha cháº¿' ? 'selected' : ''}>Äang pha cháº¿</option>
-                        <option value="ÄÃ£ hoÃ n thÃ nh" ${ord.status === 'ÄÃ£ hoÃ n thÃ nh' ? 'selected' : ''}>ÄÃ£ hoÃ n thÃ nh</option>
-                        <option value="ÄÃ£ há»§y" ${ord.status === 'ÄÃ£ há»§y' ? 'selected' : ''}>ÄÃ£ há»§y</option>
+                        <option value="Chờ pha chế" ${ord.status === 'Chờ pha chế' ? 'selected' : ''}>Chờ pha chế</option>
+                        <option value="Đang pha chế" ${ord.status === 'Đang pha chế' ? 'selected' : ''}>Đang pha chế</option>
+                        <option value="Đã hoàn thành" ${ord.status === 'Đã hoàn thành' ? 'selected' : ''}>Đã hoàn thành</option>
+                        <option value="Đã hủy" ${ord.status === 'Đã hủy' ? 'selected' : ''}>Đã hủy</option>
                     </select>
                 </td>
                 <td class="text-end">
-                    <button class="btn btn-sm btn-outline-secondary" onclick="viewOrderReceipt('${ord.orderId}')" title="Xem & In láº¡i hÃ³a Ä‘Æ¡n">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="viewOrderReceipt('${ord.orderId}')" title="Xem & In lại hóa đơn">
                         <i class="fa-solid fa-receipt"></i>
                     </button>
                 </td>
@@ -1064,7 +1068,7 @@ function updateOrderStatus(orderId, newStatus) {
     if (order) {
         order.status = newStatus;
         saveOrdersToStorage(orders);
-        showToast(`ÄÃ£ cáº­p nháº­t tráº¡ng thÃ¡i Ä‘Æ¡n ${orderId} -> ${newStatus}`, 'info', 'fa-clock-rotate-left');
+        showToast(`Đã cập nhật trạng thái đơn ${orderId} -> ${newStatus}`, 'info', 'fa-clock-rotate-left');
         renderAdminStats();
     }
 }
@@ -1079,11 +1083,11 @@ function viewOrderReceipt(orderId) {
 
 // Open modal for Create New Item
 function openAddItemModal() {
-    document.getElementById('itemModalTitle').textContent = 'ThÃªm MÃ³n Äá»“ Uá»‘ng Má»›i K Coffee';
+    document.getElementById('itemModalTitle').textContent = 'Thêm Món Đồ Uống Mới K Coffee';
     document.getElementById('editItemId').value = '';
     document.getElementById('itemForm').reset();
     document.getElementById('itemIsAvailable').checked = true;
-    document.getElementById('itemImagePreview').src = 'images/caphedenda.jpg';
+    document.getElementById('itemImagePreview').src = '/images/caphedenda.jpg';
 
     const modal = new bootstrap.Modal(document.getElementById('itemFormModal'));
     modal.show();
@@ -1095,7 +1099,7 @@ function openEditItemModal(id) {
     const item = items.find(i => i.id === id);
     if (!item) return;
 
-    document.getElementById('itemModalTitle').textContent = 'Chá»‰nh Sá»­a ThÃ´ng Tin MÃ³n K Coffee';
+    document.getElementById('itemModalTitle').textContent = 'Chỉnh Sửa Thông Tin Món K Coffee';
     document.getElementById('editItemId').value = item.id;
     document.getElementById('itemName').value = item.name;
     document.getElementById('itemCategory').value = item.category;
@@ -1125,24 +1129,24 @@ function saveItemFormSubmit(event) {
 
     // Validation
     if (!name || name.length < 2) {
-        showToast('TÃªn mÃ³n pháº£i cÃ³ Ã­t nháº¥t 2 kÃ½ tá»±!', 'warning', 'fa-triangle-exclamation');
+        showToast('Tên món phải có ít nhất 2 ký tự!', 'warning', 'fa-triangle-exclamation');
         document.getElementById('itemName').focus();
         return;
     }
     if (isNaN(price) || price <= 0) {
-        showToast('GiÃ¡ bÃ¡n pháº£i lÃ  sá»‘ nguyÃªn dÆ°Æ¡ng há»£p lá»‡!', 'warning', 'fa-triangle-exclamation');
+        showToast('Giá bán phải là số nguyên dương hợp lệ!', 'warning', 'fa-triangle-exclamation');
         document.getElementById('itemPrice').focus();
         return;
     }
     if (!image) {
-        image = 'images/caphedenda.jpg';
+        image = '/images/caphedenda.jpg';
     }
 
     const categoryNames = {
-        'ca-phe': 'CÃ  phÃª',
-        'tra': 'TrÃ  & TrÃ  Sá»¯a',
-        'da-xay': 'ÄÃ¡ Xay & Milo',
-        'banh': 'BÃ¡nh Ngá»t'
+        'ca-phe': 'Cà phê',
+        'tra': 'Trà & Trà Sữa',
+        'da-xay': 'Đá Xay & Milo',
+        'banh': 'Bánh Ngọt'
     };
 
     let items = getItemsFromStorage();
@@ -1156,14 +1160,14 @@ function saveItemFormSubmit(event) {
                 ...items[index],
                 name: name,
                 category: category,
-                categoryName: categoryNames[category] || 'Äá»“ uá»‘ng',
+                categoryName: categoryNames[category] || 'Đồ uống',
                 price: price,
                 image: image,
                 description: description,
                 tag: tag,
                 isAvailable: isAvailable
             };
-            showToast(`ÄÃ£ cáº­p nháº­t mÃ³n "${name}" thÃ nh cÃ´ng!`, 'success', 'fa-pen-clip');
+            showToast(`Đã cập nhật món "${name}" thành công!`, 'success', 'fa-pen-clip');
         }
     } else {
         // CREATE new
@@ -1172,7 +1176,7 @@ function saveItemFormSubmit(event) {
             id: newId,
             name: name,
             category: category,
-            categoryName: categoryNames[category] || 'Äá»“ uá»‘ng',
+            categoryName: categoryNames[category] || 'Đồ uống',
             price: price,
             image: image,
             description: description,
@@ -1182,7 +1186,7 @@ function saveItemFormSubmit(event) {
             soldCount: 0
         };
         items.unshift(newItem);
-        showToast(`ÄÃ£ thÃªm mÃ³n má»›i "${name}" vÃ o thá»±c Ä‘Æ¡n K Coffee!`, 'success', 'fa-circle-plus');
+        showToast(`Đã thêm món mới "${name}" vào thực đơn K Coffee!`, 'success', 'fa-circle-plus');
     }
 
     saveItemsToStorage(items);
@@ -1226,23 +1230,23 @@ function executeDeleteItem() {
     const modalInstance = bootstrap.Modal.getInstance(modalEl);
     if (modalInstance) modalInstance.hide();
 
-    showToast(`ÄÃ£ xÃ³a mÃ³n khá»i thá»±c Ä‘Æ¡n K Coffee!`, 'danger', 'fa-trash-can');
+    showToast(`Đã xóa món khỏi thực đơn K Coffee!`, 'danger', 'fa-trash-can');
     renderMenu();
     renderAdminView();
 }
 
 // Reset Default Seeds
 function resetDefaultMenuData() {
-    if (confirm('Báº¡n cÃ³ cháº¯c cháº¯n muá»‘n khÃ´i phá»¥c toÃ n bá»™ thá»±c Ä‘Æ¡n máº«u ban Ä‘áº§u cá»§a K Coffee khÃ´ng?')) {
+    if (confirm('Bạn có chắc chắn muốn khôi phục toàn bộ thực đơn mẫu ban đầu của K Coffee không?')) {
         localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(DEFAULT_MENU_ITEMS));
-        showToast('ÄÃ£ khÃ´i phá»¥c dá»¯ liá»‡u thá»±c Ä‘Æ¡n gá»‘c K Coffee!', 'info', 'fa-rotate-left');
+        showToast('Đã khôi phục dữ liệu thực đơn gốc K Coffee!', 'info', 'fa-rotate-left');
         renderMenu();
         renderAdminView();
     }
 }
 
 // ==========================================================================
-// 8. TÃŒM KIáº¾M, Lá»ŒC & Sáº®P Xáº¾P Sá»° KIá»†N
+// 8. TÌM KIẾM, LỌC & SẮP XẾP SỰ KIỆN
 // ==========================================================================
 
 function handleLiveSearch(event) {
@@ -1304,7 +1308,7 @@ function pickSampleImage(url) {
 }
 
 // ==========================================================================
-// 9. CHUYá»‚N TAB (MENU KHÃCH HÃ€NG <-> ADMIN QUáº¢N LÃ)
+// 9. CHUYỂN TAB (MENU KHÁCH HÀNG <-> ADMIN QUẢN LÝ)
 // ==========================================================================
 
 function switchMainTab(tabName) {
@@ -1452,9 +1456,8 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneInput.addEventListener('input', (e) => {
             const qrContent = document.getElementById('qrModalTransferContent');
             if (qrContent) {
-                qrContent.textContent = 'KC ' + (e.target.value.trim() || '[Sá»‘ Ä‘iá»‡n thoáº¡i]');
+                qrContent.textContent = 'KC ' + (e.target.value.trim() || '[Số điện thoại]');
             }
         });
     }
 });
-
